@@ -64,7 +64,7 @@ const MithilaStory = () => {
         </button>
         <br />
       </div>
-      <div className="content-wrapper">
+      <div className="content-wrappe">
         <div className="slider-container">
           <div className="image-slider">
             {images.map((image, index) => (
