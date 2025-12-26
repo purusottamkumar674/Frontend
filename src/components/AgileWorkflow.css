@@ -1,0 +1,312 @@
+/* --- General Styling --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.workflow-container {
+  width: 100%;
+  max-width: 1400px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #f0f3ff 0%, #ffffff 100%);
+  min-height: 100vh;
+  overflow-x: auto;
+}
+
+/* --- Title --- */
+.workflow-title {
+  color: #3d3b8e;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 600;
+  margin: 0;
+  text-align: center;
+}
+
+.workflow-subtitle {
+  color: #8a89b8;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* --- Road Container --- */
+.road-container {
+  width: 100%;
+  height: clamp(200px, 30vw, 300px);
+  position: relative;
+  margin: clamp(30px, 6vw, 50px) 0;
+  min-height: 150px;
+}
+
+/* --- Road SVG Path --- */
+.road-svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+#road-border {
+  stroke: #333;
+  stroke-width: clamp(50px, 8vw, 70px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+#road-path {
+  stroke: #4a4a4a;
+  stroke-width: clamp(40px, 7vw, 60px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+#road-center-line {
+  stroke: #fff;
+  stroke-width: clamp(2px, 0.5vw, 4px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-dasharray: 20, 30;
+}
+
+/* --- Cars --- */
+.car {
+  position: absolute;
+  width: clamp(16px, 2.5vw, 24px);
+  height: clamp(8px, 1.2vw, 12px);
+  border-radius: 4px 4px 2px 2px;
+  z-index: 2;
+  
+  /* Car path matches the road path exactly */
+  offset-path: path("M-10,150 C200,150 200,50 400,50 S600,150 800,150 S1000,250 1200,250");
+  offset-rotate: auto;
+
+  /* Animation */
+  animation: moveCar 15s linear infinite;
+}
+
+/* Car ka top part */
+.car::before {
+  content: '';
+  position: absolute;
+  width: 50%;
+  height: 66%;
+  background: #fff;
+  opacity: 0.8;
+  border-radius: 3px 3px 0 0;
+  top: -50%;
+  left: 25%;
+}
+
+/* Car wheels */
+.car::after {
+  content: '';
+  position: absolute;
+  width: 83%;
+  height: 33%;
+  background: #333;
+  border-radius: 2px;
+  bottom: -16%;
+  left: 8%;
+}
+
+/* --- Keyframes for Car Animation --- */
+@keyframes moveCar {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+/* --- Milestones --- */
+.milestone {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+}
+
+.milestone-icon {
+  width: clamp(30px, 5vw, 44px);
+  height: clamp(30px, 5vw, 44px);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+  font-weight: 600;
+  border: clamp(2px, 0.5vw, 4px) solid white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.milestone-line {
+  width: 2px;
+  height: clamp(30px, 6vw, 60px);
+}
+
+.milestone-label {
+  background-color: white;
+  padding: clamp(4px, 1vw, 6px) clamp(8px, 1.5vw, 12px);
+  border-radius: 20px;
+  font-size: clamp(0.6rem, 1.2vw, 0.8rem);
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  text-align: center;
+  max-width: clamp(80px, 15vw, 150px);
+  line-height: 1.2;
+}
+
+/* Milestone positioning for different screen sizes */
+/* Default (Desktop) */
+.milestone-1 { top: 10%; left: 5%; }
+.milestone-2 { bottom: -25%; left: 20%; }
+.milestone-3 { top: 10%; left: 40%; }
+.milestone-4 { bottom: -25%; left: 60%; }
+.milestone-5 { top: 10%; left: 75%; }
+.milestone-6 { bottom: -25%; left: 90%; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .milestone-1 { top: 5%; left: 3%; }
+  .milestone-2 { bottom: -20%; left: 18%; }
+  .milestone-3 { top: 5%; left: 38%; }
+  .milestone-4 { bottom: -20%; left: 58%; }
+  .milestone-5 { top: 5%; left: 73%; }
+  .milestone-6 { bottom: -20%; left: 88%; }
+  
+  .milestone-label {
+    max-width: 100px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .workflow-container {
+    padding: 20px 10px;
+  }
+  
+  .road-container {
+    height: clamp(150px, 25vw, 200px);
+    margin: 20px 0;
+  }
+
+  .milestone {
+    flex-direction: row;
+  }
+
+  .milestone-line {
+    width: clamp(20px, 4vw, 40px);
+    height: 2px;
+  }
+
+  /* Horizontal layout for milestones on mobile */
+  .milestone-1 { top: -15%; left: 5%; flex-direction: column; }
+  .milestone-2 { bottom: -15%; left: 5%; flex-direction: column-reverse; }
+  .milestone-3 { top: -15%; left: 35%; flex-direction: column; }
+  .milestone-4 { bottom: -15%; left: 35%; flex-direction: column-reverse; }
+  .milestone-5 { top: -15%; left: 65%; flex-direction: column; }
+  .milestone-6 { bottom: -15%; left: 65%; flex-direction: column-reverse; }
+
+  .milestone-1 .milestone-line { order: 1; height: 30px; width: 2px; }
+  .milestone-1 .milestone-label { order: 2; margin-top: 5px; margin-left: 0; }
+  
+  .milestone-2 .milestone-line { order: 2; height: 30px; width: 2px; }
+  .milestone-2 .milestone-label { order: 1; margin-bottom: 5px; margin-right: 0; }
+  
+  .milestone-3 .milestone-line { order: 1; height: 30px; width: 2px; }
+  .milestone-3 .milestone-label { order: 2; margin-top: 5px; margin-left: 0; }
+  
+  .milestone-4 .milestone-line { order: 2; height: 30px; width: 2px; }
+  .milestone-4 .milestone-label { order: 1; margin-bottom: 5px; margin-right: 0; }
+  
+  .milestone-5 .milestone-line { order: 1; height: 30px; width: 2px; }
+  .milestone-5 .milestone-label { order: 2; margin-top: 5px; margin-left: 0; }
+  
+  .milestone-6 .milestone-line { order: 2; height: 30px; width: 2px; }
+  .milestone-6 .milestone-label { order: 1; margin-bottom: 5px; margin-right: 0; }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .workflow-title {
+    font-size: 1.5rem;
+  }
+  
+  .workflow-subtitle {
+    font-size: 0.8rem;
+  }
+  
+  .road-container {
+    height: 120px;
+  }
+
+  .milestone-1 { top: -20%; left: 2%; }
+  .milestone-2 { bottom: -20%; left: 2%; }
+  .milestone-3 { top: -20%; left: 35%; }
+  .milestone-4 { bottom: -20%; left: 35%; }
+  .milestone-5 { top: -20%; left: 68%; }
+  .milestone-6 { bottom: -20%; left: 68%; }
+
+  .milestone-label {
+    font-size: 0.5rem;
+    padding: 3px 6px;
+    max-width: 70px;
+  }
+  
+  .milestone-icon {
+    width: 25px;
+    height: 25px;
+    font-size: 0.7rem;
+  }
+  
+  .milestone-line {
+    height: 20px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .milestone-1 { left: 0; }
+  .milestone-2 { left: 0; }
+  .milestone-3 { left: 33%; }
+  .milestone-4 { left: 33%; }
+  .milestone-5 { left: 66%; }
+  .milestone-6 { left: 66%; }
+  
+  .milestone-label {
+    max-width: 60px;
+    font-size: 0.45rem;
+  }
+}
+
+/* Landscape orientation */
+@media (max-height: 500px) and (orientation: landscape) {
+  .workflow-container {
+    padding: 10px;
+  }
+  
+  .road-container {
+    height: 120px;
+    margin: 15px 0;
+  }
+  
+  .milestone-label {
+    max-width: 80px;
+  }
+}

@@ -1,23 +1,32 @@
-import logo from './logo.svg';
+import React from 'react';
 import './App.css';
+import Navbar from './components/Navbar';
+import HeaderSection from './components/HeaderSection';
+import TechSection from './components/TechSection';
+import MarqueeSection from './components/MarqueeSection';
+import RoadSection from './components/RoadSection';
+import ServicesSection from './components/ServicesSection';
+import MithilaStory from './components/MithilaStory';
+import JourneySection from './components/JourneySection';
+import FoundersSection from './components/FoundersSection';
+import TrainingSection from './components/TrainingSection';
+import CommunitySection from './components/CommunitySection';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Navbar />
+      <div style={{ height: '100px' }}></div>
+      <HeaderSection />
+      <TechSection />
+      <MarqueeSection />
+      <RoadSection />
+      <ServicesSection />
+      <MithilaStory />
+      <JourneySection />
+      <FoundersSection />
+      <TrainingSection />
+      <CommunitySection />
     </div>
   );
 }
